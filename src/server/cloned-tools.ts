@@ -14,7 +14,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { resolveSandboxedPath } from "../shared/safe-path.js";
 import { z } from "zod";
-import { runBatchStep, runExportCompRigOverrides, type ExportCompRigOverridesResponse } from "../bridge/stallion.js";
+import { runBatchStep, runExportCompRigOverrides, type ExportCompRigOverridesResponse } from "../bridge/ultra-stallion.js";
 import { compileMgDsl } from "../runtime/mg_manifest.js";
 import { rigOverridesReadbackScript } from "../runtime/rig_readback.js";
 import {

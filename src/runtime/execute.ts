@@ -1,5 +1,5 @@
 import { parseOutcome, type Outcome } from "../shared/lib.js";
-import { runScriptWithExecution, type StallionConfig } from "../bridge/stallion.js";
+import { runScriptWithExecution, type UltraStallionConfig } from "../bridge/ultra-stallion.js";
 import type { ExecutionState } from "../shared/state.js";
 
 export type ScriptOutcome = Outcome & { state?: ExecutionState | null };
@@ -11,7 +11,7 @@ export type ScriptOutcome = Outcome & { state?: ExecutionState | null };
  */
 export async function executeMotionScript(
   code: string,
-  config?: StallionConfig,
+  config?: UltraStallionConfig,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number; helpers?: boolean; statePath?: string },
 ): Promise<ScriptOutcome> {
   try {

@@ -7,22 +7,22 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { startMockStallion } from "../helpers/mockStallion.js";
-import type { StallionConfig } from "../../src/bridge/stallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
+import type { UltraStallionConfig } from "../../src/bridge/ultra-stallion.js";
 import { readExecutionState, formatExecutionState } from "../../src/shared/state.js";
 import { parseOutcome } from "../../src/shared/lib.js";
 import { removeTreeSync } from "../../src/shared/fs-safe.js";
 
 const exec = promisify(execFile);
-const mock = await startMockStallion({ native: true });
+const mock = await startMockUltraStallion({ native: true });
 const workdir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-telemetry-"));
 const statePath = path.join(workdir, "state.json");
-process.env.STALLION_URL = `http://127.0.0.1:${mock.port}`;
+process.env.ULTRA_STALLION_URL = `http://127.0.0.1:${mock.port}`;
 process.env.CAVALRY_STATE_PATH = statePath;
 delete process.env.ENABLE_LEGACY_TOOLS;
-// Load stallion only after STALLION_URL points at the mock: its module-level
+// Load stallion only after ULTRA_STALLION_URL points at the mock: its module-level
 // CONFIG must never resolve to a live bridge on 127.0.0.1:8080.
-const { runScriptWithExecution } = await import("../../src/bridge/stallion.js");
+const { runScriptWithExecution } = await import("../../src/bridge/ultra-stallion.js");
 // These tests exercise the granular CRUD surface, which the compact 3-tool
 // default hides: opt in before the server module is evaluated.
 process.env.CAVALRY_MCP_LEGACY_CRUD = "1";
@@ -32,7 +32,7 @@ await server.connect(serverToClient);
 const client = new Client({ name: "telemetry-test", version: "0.0.0" });
 await client.connect(clientToServer);
 
-const config: StallionConfig = {
+const config: UltraStallionConfig = {
   url: `http://127.0.0.1:${mock.port}`,
   host: "127.0.0.1",
   port: mock.port,
@@ -102,9 +102,9 @@ test("failed scripts still write error telemetry outside the Undo group", async 
 });
 
 test("legacy result-file protocol also carries the state file", async () => {
-  const legacy = await startMockStallion();
+  const legacy = await startMockUltraStallion();
   try {
-    const legacyConfig: StallionConfig = {
+    const legacyConfig: UltraStallionConfig = {
       ...config,
       port: legacy.port,
       url: `http://127.0.0.1:${legacy.port}`,
@@ -145,10 +145,10 @@ test("MCP results expose telemetry in _meta without changing the text payload", 
 });
 
 test("CLI --state reports the same snapshot on stderr", async () => {
-  const cli = path.resolve("bin/stallion-cli.mjs");
+  const cli = path.resolve("bin/ultra-stallion-cli.mjs");
   const env = {
     ...process.env,
-    STALLION_URL: `http://127.0.0.1:${mock.port}`,
+    ULTRA_STALLION_URL: `http://127.0.0.1:${mock.port}`,
     CAVALRY_STATE_PATH: statePath,
   };
   const { stdout, stderr } = await exec(

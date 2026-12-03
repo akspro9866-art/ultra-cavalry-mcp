@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { executeMotionScript, type ScriptOutcome } from "../runtime/execute.js";
 import { NO_RESULT_MESSAGE, toSceneUri } from "../shared/lib.js";
-import { getConfig, type StallionConfig } from "../bridge/stallion.js";
+import { getConfig, type UltraStallionConfig } from "../bridge/ultra-stallion.js";
 import { defaultPreviewDir, parseFrameList } from "./verify.js";
 
 export interface RenderFramesInput {
@@ -95,7 +95,7 @@ export interface RenderFramesResult {
 }
 
 export interface RenderFramesOptions {
-  config?: StallionConfig;
+  config?: UltraStallionConfig;
   execute?: (code: string, budget: { timeoutMs: number; httpTimeoutMs: number }) => Promise<ScriptOutcome>;
   statFile?: (file: string) => number;
   sleep?: (ms: number) => Promise<void>;
@@ -197,7 +197,7 @@ function sanitizePattern(pattern: string): string {
 
 export function normalizeRenderFrames(
   input: RenderFramesInput,
-  config: StallionConfig = getConfig(),
+  config: UltraStallionConfig = getConfig(),
 ): NormalizedRenderFrames {
   if (!input || typeof input !== "object") throw new Error("Render options must be an object");
   const maxFrames = clampInt(input.maxFrames, 2_000, 1, 20_000);

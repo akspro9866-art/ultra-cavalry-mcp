@@ -7,7 +7,7 @@ export {
   createMockApiState,
   buildMockApi,
   executeInMock,
-  startMockStallion,
+  startMockUltraStallion,
 } from "./mock-cavalry-api.js";
 export type {
   MockApi,

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { compileBatch, type BatchOp } from "../../src/tools/batch.js";
-import { buildMockApi, createMockApiState } from "../helpers/mockStallion.js";
+import { buildMockApi, createMockApiState } from "../helpers/mockUltraStallion.js";
 
 function runWithMockApi(code: string) {
   const state = createMockApiState();

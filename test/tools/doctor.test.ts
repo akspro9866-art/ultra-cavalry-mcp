@@ -10,10 +10,10 @@ import assert from "node:assert/strict";
 import net from "node:net";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 
-const mock = await startMockStallion({ native: true });
-process.env.STALLION_URL = `http://127.0.0.1:${mock.port}`;
+const mock = await startMockUltraStallion({ native: true });
+process.env.ULTRA_STALLION_URL = `http://127.0.0.1:${mock.port}`;
 delete process.env.ENABLE_LEGACY_TOOLS;
 
 const { runDoctor, formatDoctorReport, matchesExpectedVersion } = await import("../../src/tools/doctor.js");

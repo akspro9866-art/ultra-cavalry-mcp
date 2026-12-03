@@ -5,13 +5,13 @@ import os from "node:os";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 import { INSPECT_MAX_CHARS } from "../../src/runtime/inspect.js";
 import { removeTreeSync } from "../../src/shared/fs-safe.js";
 
-const mock = await startMockStallion({ native: true });
+const mock = await startMockUltraStallion({ native: true });
 const workdir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-core-"));
-process.env.STALLION_URL = `http://127.0.0.1:${mock.port}`;
+process.env.ULTRA_STALLION_URL = `http://127.0.0.1:${mock.port}`;
 delete process.env.ENABLE_LEGACY_TOOLS;
 // These tests exercise the granular CRUD surface, which the compact 3-tool
 // default hides: opt in before the server module is evaluated.

@@ -12,7 +12,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { executeMotionScript, type ScriptOutcome } from "../runtime/execute.js";
-import type { StallionConfig } from "../bridge/stallion.js";
+import type { UltraStallionConfig } from "../bridge/ultra-stallion.js";
 import {
   compileBeatSfxTrack,
   parseBeatPayload,
@@ -126,7 +126,7 @@ export interface PromoResult {
 }
 
 export interface PromoOptions {
-  config?: StallionConfig;
+  config?: UltraStallionConfig;
   workDir?: string;
   dryRun?: boolean;
   ffmpegPath?: string;

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 import { wrapAtomicScript } from "../../src/runtime/atomic.js";
 import type { ScriptOutcome } from "../../src/runtime/execute.js";
 import {
@@ -15,7 +15,7 @@ import {
 } from "../../src/tools/promo.js";
 import { removeTreeSync } from "../../src/shared/fs-safe.js";
 
-function mockExecutor(mock: Awaited<ReturnType<typeof startMockStallion>>, statePath: string) {
+function mockExecutor(mock: Awaited<ReturnType<typeof startMockUltraStallion>>, statePath: string) {
   return async (code: string): Promise<ScriptOutcome> => {
     const context = vm.createContext({ api: mock.api, console });
     const wrapped = wrapAtomicScript(code, false, { seq: "promo-test", statePath });
@@ -61,7 +61,7 @@ test("promo: plan validation and normalisation", () => {
 });
 
 test("promo: script renders every sampled frame and returns a manifest", async () => {
-  const mock = await startMockStallion({ native: true });
+  const mock = await startMockUltraStallion({ native: true });
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-promo-script-"));
   try {
     const plan = normalizePromoPlan(
@@ -87,7 +87,7 @@ test("promo: script renders every sampled frame and returns a manifest", async (
 });
 
 test("promo: runPromo encodes scenes, concatenates and renames the master", async () => {
-  const mock = await startMockStallion({ native: true });
+  const mock = await startMockUltraStallion({ native: true });
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-promo-run-"));
   const writes: string[] = [];
   try {
@@ -152,7 +152,7 @@ test("promo: dry-run predicts frames and commands without touching Cavalry", asy
 });
 
 test("promo: background audio adds a mux command and skips the rename", async () => {
-  const mock = await startMockStallion({ native: true });
+  const mock = await startMockUltraStallion({ native: true });
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-promo-audio-"));
   const audio = path.join(workDir, "track.mp3");
   fs.writeFileSync(audio, "fake audio");
@@ -200,7 +200,7 @@ test("promo: commands scale and pad mismatched comp resolutions", () => {
 });
 
 test("promo: beatFrames synthesizes a -14 LUFS SFX track and muxes it automatically", async () => {
-  const mock = await startMockStallion({ native: true });
+  const mock = await startMockUltraStallion({ native: true });
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-promo-sfx-"));
   const writes: string[] = [];
   try {

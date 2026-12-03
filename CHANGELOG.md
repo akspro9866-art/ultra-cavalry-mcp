@@ -17,7 +17,7 @@
   baking path is unreachable. `cavalry_clone_beat` runs the sibling refclone
   checkout's zero-slop pipeline as a local child process and returns the
   convergence telemetry.
-- **Stallion v0.11 fast-loop client** in `src/bridge/stallion.ts`:
+- **Stallion v0.11 fast-loop client** in `src/bridge/ultra-stallion.ts`:
   `runBatchInspect`, `runCheckpoint`, `runRollback`, `runRenderFrameFast`.
 - Test-fixture synthesis for the v0.11 kinds in the headless mock bridge.
   `runRenderFrameFast` resolves live/mock pixel parity: an inline buffer

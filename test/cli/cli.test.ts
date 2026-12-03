@@ -5,14 +5,14 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 import { removeTreeSync } from "../../src/shared/fs-safe.js";
 
 const exec = promisify(execFile);
-const mock = await startMockStallion({ native: true });
+const mock = await startMockUltraStallion({ native: true });
 const workdir = fs.mkdtempSync(path.join(os.tmpdir(), "stallion-cli-test-"));
-const cli = path.resolve("bin/stallion-cli.mjs");
-const env = { ...process.env, STALLION_URL: `http://127.0.0.1:${mock.port}` };
+const cli = path.resolve("bin/ultra-stallion-cli.mjs");
+const env = { ...process.env, ULTRA_STALLION_URL: `http://127.0.0.1:${mock.port}` };
 
 test.after(async () => {
   await mock.close();

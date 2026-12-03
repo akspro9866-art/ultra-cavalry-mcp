@@ -13,7 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { executeMotionScript, type ScriptOutcome } from "../runtime/execute.js";
-import { getConfig, type StallionConfig } from "../bridge/stallion.js";
+import { getConfig, type UltraStallionConfig } from "../bridge/ultra-stallion.js";
 
 export interface KnowledgeChunk {
   id: string;
@@ -440,7 +440,7 @@ function normalizeReport(value: unknown): ProbeReport {
 export async function runProbe(
   input: ProbeInput = {},
   opts: {
-    config?: StallionConfig;
+    config?: UltraStallionConfig;
     execute?: (code: string) => Promise<ScriptOutcome>;
     writeFile?: (file: string, text: string) => void;
   } = {},
@@ -529,7 +529,7 @@ export async function getBoundingBoxHelper(
   layerId: string,
   worldSpace = true,
   opts: {
-    config?: StallionConfig;
+    config?: UltraStallionConfig;
     execute?: (code: string) => Promise<ScriptOutcome>;
   } = {},
 ): Promise<BoundingBoxResult> {
@@ -563,7 +563,7 @@ export interface LottieVerificationOptions {
   comp?: string;
   outPath?: string;
   lottieJson?: string | Record<string, unknown>;
-  config?: StallionConfig;
+  config?: UltraStallionConfig;
   execute?: (code: string) => Promise<ScriptOutcome>;
 }
 

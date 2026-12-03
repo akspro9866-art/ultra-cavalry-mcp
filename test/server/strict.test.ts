@@ -12,11 +12,11 @@ import os from "node:os";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { startMockStallion, type MockApiState } from "../helpers/mockStallion.js";
+import { startMockUltraStallion, type MockApiState } from "../helpers/mockUltraStallion.js";
 
-const mock = await startMockStallion({ native: true });
+const mock = await startMockUltraStallion({ native: true });
 const workdir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-strict-"));
-process.env.STALLION_URL = `http://127.0.0.1:${mock.port}`;
+process.env.ULTRA_STALLION_URL = `http://127.0.0.1:${mock.port}`;
 delete process.env.CAVALRY_MCP_LEGACY_CRUD;
 delete process.env.ENABLE_LEGACY_TOOLS;
 // The strict surface is selected before the server module is evaluated.

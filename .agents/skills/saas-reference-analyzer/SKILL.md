@@ -137,7 +137,7 @@ node src/cli.mjs validate "<beat-spec-or-hook.json>"
 - `analyze` produces a measured shot specification after a review JSON is supplied.
 - `validate` checks a beat-spec/hook against its schema.
 
-**Forbidden for this workflow:** `run`, `assets`, `resolve`, `design`, `design-generic`, `plan`, `plan-generic`, `build`, `render`, `qa`, `export`, `procedural`, `converge`, `zero-slop`, any `stallion`/`bin/stallion-cli.mjs` command, any Cavalry MCP scene/render/inspect tool, and any other command that opens, saves, mutates, renders, or exports a Cavalry scene. `qa` is forbidden because it compares a render.
+**Forbidden for this workflow:** `run`, `assets`, `resolve`, `design`, `design-generic`, `plan`, `plan-generic`, `build`, `render`, `qa`, `export`, `procedural`, `converge`, `zero-slop`, any `stallion`/`bin/ultra-stallion-cli.mjs` command, any Cavalry MCP scene/render/inspect tool, and any other command that opens, saves, mutates, renders, or exports a Cavalry scene. `qa` is forbidden because it compares a render.
 
 Keep working evidence under `<workspace>/saas-intake/<batch-slug>/`. Never copy reference footage, audio, screenshots, logos, or proprietary copy into `.qoder/skills/`.
 

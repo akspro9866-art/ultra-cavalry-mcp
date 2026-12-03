@@ -10,7 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { executeMotionScript, type ScriptOutcome } from "../runtime/execute.js";
-import type { StallionConfig } from "../bridge/stallion.js";
+import type { UltraStallionConfig } from "../bridge/ultra-stallion.js";
 
 export interface VerifyFramesInput {
   /** `"0,10,20"`, `"0-20:5"` ranges, or an explicit array of frame numbers. */
@@ -93,7 +93,7 @@ export interface VerifyFramesResult {
 }
 
 export interface VerifyFramesOptions {
-  config?: StallionConfig;
+  config?: UltraStallionConfig;
   execute?: (code: string) => Promise<ScriptOutcome>;
 }
 

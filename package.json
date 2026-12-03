@@ -6,7 +6,7 @@
   "main": "dist/index.js",
   "bin": {
     "cavalry-mcp": "dist/index.js",
-    "stallion": "bin/stallion-cli.mjs"
+    "ultra-stallion": "bin/ultra-stallion-cli.mjs"
   },
   "files": [
     "dist",

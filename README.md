@@ -5,7 +5,7 @@
 ![Node.js >= 18.17](https://img.shields.io/badge/Node.js-%3E%3D18.17-339933?logo=node.js&logoColor=white)
 
 Low-token [Cavalry](https://cavalry.scenegroup.co) automation through
-[Stallion](https://github.com/akspro9866-art/stallion). Build whole motion rigs in one atomic
+[Stallion](https://github.com/akspro9866-art/ultra-stallion). Build whole motion rigs in one atomic
 script, call one of 146 procedural presets, or bypass MCP schemas entirely with the bundled CLI.
 
 ```
@@ -24,7 +24,7 @@ This repository is the middle layer of a three-part stack:
 |---|---|---|
 | `refclone-cli` | [akspro9866-art/refclone](https://github.com/akspro9866-art/refclone) | evidence-gated video-to-Cavalry pipeline; optional consumer of this server |
 | **`cavalry-mcp`** | **this repository** | MCP server, `_mg` runtime, presets, and the zero-MCP `stallion` CLI |
-| Stallion | [akspro9866-art/stallion](https://github.com/akspro9866-art/stallion) | Cavalry extension that exposes the script host over HTTP |
+| Stallion | [akspro9866-art/ultra-stallion](https://github.com/akspro9866-art/ultra-stallion) | Cavalry extension that exposes the script host over HTTP |
 
 ---
 
@@ -104,7 +104,7 @@ even when Cavalry is not running:
 | Requirement | Why |
 |---|---|
 | **Cavalry 2.8.x** | the build the preset library and attribute paths are verified against. `cavalry_doctor` compares against `2.8` by default; Stallion itself declares support from **2.4.0**. |
-| **Stallion** from [akspro9866-art/stallion](https://github.com/akspro9866-art/stallion) | the HTTP bridge this server talks to. Enable it in Cavalry with **Scripts → Stallion**; it must be re-run after every Cavalry start and after a Save As. |
+| **Stallion** from [akspro9866-art/ultra-stallion](https://github.com/akspro9866-art/ultra-stallion) | the HTTP bridge this server talks to. Enable it in Cavalry with **Scripts → Stallion**; it must be re-run after every Cavalry start and after a Save As. |
 | **Node.js >= 18.17** | runs the MCP server and the CLI. |
 | `ffmpeg` / `ffprobe` *(optional)* | promo encoding (`--render-promo`) and audio-beat analysis (`--audio-beats`) use ffmpeg; `cavalry_doctor` uses ffprobe to check the pair. PNG sequence renders and frame previews are native and need neither. |
 | An MCP-capable client | Qoder, Claude Code/Desktop, Cursor, ZCode, Antigravity, Codex, or any client that can spawn a stdio server. |
@@ -132,7 +132,7 @@ The package declares two binaries:
 | Binary | Entry point | Purpose |
 |---|---|---|
 | `cavalry-mcp` | `dist/index.js` | the stdio MCP server |
-| `stallion` | `bin/stallion-cli.mjs` | the zero-MCP CLI (imports `dist/`, so build first) |
+| `stallion` | `bin/ultra-stallion-cli.mjs` | the zero-MCP CLI (imports `dist/`, so build first) |
 
 ## Connect an MCP client
 
@@ -580,20 +580,20 @@ preset without loading the whole library into context; it looks for
 
 ## Zero-MCP CLI
 
-`bin/stallion-cli.mjs` exposes the same runtime without an MCP client. It imports `dist/`, so run
+`bin/ultra-stallion-cli.mjs` exposes the same runtime without an MCP client. It imports `dist/`, so run
 `npm run build` after changing source. Installing the package exposes the `stallion` command.
 
 ```bash
-node bin/stallion-cli.mjs -e 'return _mg.text("FAST", 96);'
-node bin/stallion-cli.mjs -f ./rig.js
-node bin/stallion-cli.mjs -p kinetic_text '{"text":"HELLO"}'
-node bin/stallion-cli.mjs --list
-node bin/stallion-cli.mjs --list fintech_billing
-node bin/stallion-cli.mjs --rig payment_card_checkout
-node bin/stallion-cli.mjs --sel
-node bin/stallion-cli.mjs --verify-frames 0,60,120 --scale 50
-node bin/stallion-cli.mjs --render-frames 0-215 --out ./frames --chunk 20
-node bin/stallion-cli.mjs --probe --capabilities-out ./capabilities.json
+node bin/ultra-stallion-cli.mjs -e 'return _mg.text("FAST", 96);'
+node bin/ultra-stallion-cli.mjs -f ./rig.js
+node bin/ultra-stallion-cli.mjs -p kinetic_text '{"text":"HELLO"}'
+node bin/ultra-stallion-cli.mjs --list
+node bin/ultra-stallion-cli.mjs --list fintech_billing
+node bin/ultra-stallion-cli.mjs --rig payment_card_checkout
+node bin/ultra-stallion-cli.mjs --sel
+node bin/ultra-stallion-cli.mjs --verify-frames 0,60,120 --scale 50
+node bin/ultra-stallion-cli.mjs --render-frames 0-215 --out ./frames --chunk 20
+node bin/ultra-stallion-cli.mjs --probe --capabilities-out ./capabilities.json
 ```
 
 | Mode | Flags |
@@ -651,9 +651,9 @@ All are optional.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `STALLION_URL` | `http://127.0.0.1:8080` | Stallion base URL; must be `http` or `https` |
-| `STALLION_TOKEN` | empty | bearer token when `stallion.json` configures one |
-| `CAVALRY_HOST` / `CAVALRY_PORT` | `127.0.0.1` / `8080` | legacy URL configuration used when `STALLION_URL` is unset |
+| `ULTRA_STALLION_URL` | `http://127.0.0.1:8080` | Stallion base URL; must be `http` or `https` |
+| `ULTRA_STALLION_TOKEN` | empty | bearer token when `stallion.json` configures one |
+| `CAVALRY_HOST` / `CAVALRY_PORT` | `127.0.0.1` / `8080` | legacy URL configuration used when `ULTRA_STALLION_URL` is unset |
 | `CAVALRY_HTTP_TIMEOUT_MS` | `5000` | abort timeout for every HTTP request; long render callers override it per call |
 | `CAVALRY_RESULT_TIMEOUT_MS` | `5000` | overall structured-result wait; per-call `timeoutMs` overrides it |
 | `CAVALRY_TIMEOUT_MS` | *(legacy)* | sets both timeouts at once when the specific variables are unset |
@@ -770,7 +770,7 @@ src/
     rig_builders.ts      shared `_rb` factories
     manifest.ts          preset manifest builder
     packs/cat01…cat16    the 146 presets
-bin/stallion-cli.mjs   the zero-MCP CLI
+bin/ultra-stallion-cli.mjs   the zero-MCP CLI
 scripts/               build-time preset manifest
 types/cavalry.d.ts     API and `_mg` TypeScript declarations
 test/
@@ -783,7 +783,7 @@ test/
 - [kacperchlebowicz/Cavalry-mcp](https://github.com/kacperchlebowicz/Cavalry-mcp) — the original
   Claude Desktop version this project rebuilt
 - [scenery-io/stallion](https://github.com/scenery-io/stallion) — the upstream Stallion project;
-  this stack is developed against the [akspro9866-art fork](https://github.com/akspro9866-art/stallion),
+  this stack is developed against the [akspro9866-art fork](https://github.com/akspro9866-art/ultra-stallion),
   which adds the seq-matched result channel, status heartbeat, readback message types and mock
   bridge this server uses
 - [Scene Group](https://cavalry.scenegroup.co) — Cavalry

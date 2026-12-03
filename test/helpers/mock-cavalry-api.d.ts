@@ -86,7 +86,7 @@ export function executeInMock(code: string, api: MockApi, context?: Record<strin
   result: unknown;
   state: unknown;
 };
-export function startMockStallion(hooks?: MockApiHooks): Promise<{
+export function startMockUltraStallion(hooks?: MockApiHooks): Promise<{
   port: number;
   state: MockApiState;
   api: MockApi;

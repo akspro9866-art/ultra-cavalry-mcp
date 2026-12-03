@@ -7,7 +7,7 @@
  * plain ESM JavaScript so the CI matrix can load it on every supported Node
  * version without a TypeScript build step.
  *
- * `startMockStallion` executes the same wrapper a real Stallion would run and
+ * `startMockUltraStallion` executes the same wrapper a real Stallion would run and
  * serves seq-matched results over GET /get (native) or the legacy result file.
  */
 import vm from "node:vm";
@@ -994,7 +994,7 @@ export function synthesizeBatchStep(payload, state) {
  * deterministically from the mock scene state so the strict-dsl tools are
  * testable without a live Cavalry.
  */
-export function startMockStallion(hooks = {}) {
+export function startMockUltraStallion(hooks = {}) {
   const state = hooks.state ?? createMockApiState();
   const api = buildMockApi(state, hooks);
   let served = JSON.stringify({ kind: "status", stallion: "0.11.0", cavalry: "2.8.0" });

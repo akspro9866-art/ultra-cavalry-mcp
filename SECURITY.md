@@ -9,7 +9,7 @@ the tool or CLI flag that was running and the redacted command line.
 ## What this software does on your machine
 
 - Runs as a stdio MCP server (or the bundled `stallion` CLI) and sends
-  JavaScript to the local [Stallion](https://github.com/akspro9866-art/stallion)
+  JavaScript to the local [Stallion](https://github.com/akspro9866-art/ultra-stallion)
   HTTP bridge, which executes it **inside the running Cavalry application**.
 - Builds, mutates and renders the open Cavalry scene: every execution is one
   Undo group, but renders write PNG files to disk and promo encoding spawns

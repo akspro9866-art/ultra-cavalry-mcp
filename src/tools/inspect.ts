@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { runBatchInspect } from "../bridge/stallion.js";
+import { runBatchInspect } from "../bridge/ultra-stallion.js";
 
 export const InspectInputSchema = z.strictObject({
   mode: z.enum(["selection", "roots", "all"]).describe("Target scope to inspect in the active composition"),

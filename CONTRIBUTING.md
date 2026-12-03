@@ -8,7 +8,7 @@ thin schema-checked tools around one atomic Cavalry execution.
 
 - Node.js >= 18.17 and npm (CI runs 20 / 22 / 24 on Ubuntu and Windows).
 - For live work only: Cavalry 2.8.x with the
-  [Stallion](https://github.com/akspro9866-art/stallion) bridge enabled
+  [Stallion](https://github.com/akspro9866-art/ultra-stallion) bridge enabled
   (**Scripts → Stallion**, re-run after every Cavalry start).
 - `ffmpeg`/`ffprobe` on `PATH` for the optional promo/audio-beat paths and a
   few tests; the suite degrades honestly when they are missing.

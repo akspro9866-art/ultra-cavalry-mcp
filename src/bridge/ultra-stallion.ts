@@ -238,7 +238,7 @@ export function captureJsLogDiagnostics(logPathOrText?: string | null): ConsoleD
   return entries.slice(-64);
 }
 
-export interface StallionPayload {
+export interface UltraStallionPayload {
   type: "script" | ExpressionPayloadType | "renderSetupExpression";
   code: string;
   path?: string;
@@ -250,7 +250,7 @@ export interface StallionPayload {
   beatFrames?: number[];
 }
 
-export interface StallionConfig {
+export interface UltraStallionConfig {
   url: string;
   host: string;
   port: number;
@@ -266,20 +266,20 @@ function intEnv(name: string, fallback: number): number {
   return Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
-export function loadConfig(): StallionConfig {
+export function loadConfig(): UltraStallionConfig {
   const legacyHost = process.env.CAVALRY_HOST ?? "127.0.0.1";
   const legacyPort = Number.parseInt(process.env.CAVALRY_PORT ?? "8080", 10);
   const port = Number.isFinite(legacyPort) && legacyPort > 0 ? legacyPort : 8080;
-  const rawUrl = process.env.STALLION_URL || `http://${legacyHost}:${port}`;
+  const rawUrl = process.env.ULTRA_STALLION_URL || `http://${legacyHost}:${port}`;
   const parsed = new URL(rawUrl);
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new Error("STALLION_URL must use http or https");
+    throw new Error("ULTRA_STALLION_URL must use http or https");
   }
   return {
     url: rawUrl.replace(/\/$/, ""),
     host: parsed.hostname,
     port: Number(parsed.port) || (parsed.protocol === "https:" ? 443 : 80),
-    token: process.env.STALLION_TOKEN ?? "",
+    token: process.env.ULTRA_STALLION_TOKEN ?? "",
     httpTimeoutMs: intEnv("CAVALRY_HTTP_TIMEOUT_MS", intEnv("CAVALRY_TIMEOUT_MS", 5000)),
     resultTimeoutMs: intEnv("CAVALRY_RESULT_TIMEOUT_MS", intEnv("CAVALRY_TIMEOUT_MS", 5000)),
     resultPath: process.env.CAVALRY_RESULT_PATH ?? path.join(os.tmpdir(), `cavalry-mcp-result-${process.pid}.json`),
@@ -288,7 +288,7 @@ export function loadConfig(): StallionConfig {
 }
 
 const CONFIG = loadConfig();
-export function getConfig(): StallionConfig {
+export function getConfig(): UltraStallionConfig {
   return CONFIG;
 }
 
@@ -299,7 +299,7 @@ export function enqueue<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
-function headers(config: StallionConfig): Record<string, string> {
+function headers(config: UltraStallionConfig): Record<string, string> {
   return {
     "Content-Type": "application/json",
     ...(config.token ? { Authorization: `Bearer ${config.token}` } : {}),
@@ -308,7 +308,7 @@ function headers(config: StallionConfig): Record<string, string> {
 
 async function fetchWithTimeout(
   url: string,
-  config: StallionConfig,
+  config: UltraStallionConfig,
   init: RequestInit = {},
   timeoutMs?: number,
 ): Promise<Response> {
@@ -333,8 +333,8 @@ function connectionError(err: unknown, url: string, timeoutMs: number): Error {
 
 async function post(
   code: string,
-  type: StallionPayload["type"],
-  config: StallionConfig,
+  type: UltraStallionPayload["type"],
+  config: UltraStallionConfig,
   seq?: string,
   statePath?: string,
   httpTimeoutMs?: number,
@@ -352,7 +352,7 @@ async function post(
           code,
           ...(seq ? { seq } : {}),
           ...(statePath ? { statePath } : {}),
-        } satisfies StallionPayload),
+        } satisfies UltraStallionPayload),
       },
       budget,
     );
@@ -366,8 +366,8 @@ async function post(
 /** Fire-and-forget compatibility API; scripts are still isolated and atomic. */
 export async function sendToCavalry(
   code: string,
-  type: StallionPayload["type"] = "script",
-  config: StallionConfig = CONFIG,
+  type: UltraStallionPayload["type"] = "script",
+  config: UltraStallionConfig = CONFIG,
 ): Promise<string> {
   const wrapped = type === "script" && !code.startsWith(ATOMIC_SCRIPT_MARKER)
     ? wrapAtomicScript(code)
@@ -383,7 +383,7 @@ export interface ScriptExecution {
 }
 
 const nativeSupport = new Map<string, boolean>();
-async function supportsNativeResults(config: StallionConfig): Promise<boolean> {
+async function supportsNativeResults(config: UltraStallionConfig): Promise<boolean> {
   const key = `${config.url}|${config.token}`;
   const cached = nativeSupport.get(key);
   if (cached !== undefined) return cached;
@@ -421,7 +421,7 @@ async function waitForFile(resultPath: string, seq: string, timeoutMs: number): 
   return readFileMatch(resultPath, seq) ?? "";
 }
 
-async function waitForNative(config: StallionConfig, seq: string, timeoutMs: number): Promise<string> {
+async function waitForNative(config: UltraStallionConfig, seq: string, timeoutMs: number): Promise<string> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
@@ -447,7 +447,7 @@ async function waitForNative(config: StallionConfig, seq: string, timeoutMs: num
  */
 export async function runScriptWithExecution(
   code: string,
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number; helpers?: boolean; statePath?: string },
 ): Promise<ScriptExecution> {
   const seq = randomUUID();
@@ -476,7 +476,7 @@ export async function runScriptWithExecution(
 
 export async function runScriptWithResult(
   code: string,
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number; helpers?: boolean; statePath?: string },
 ): Promise<string> {
   return (await runScriptWithExecution(code, config, opts)).raw;
@@ -541,7 +541,7 @@ export interface ReadbackResponse {
 /** POST /post with a pre-shaped payload (batch-step, state, layers readback). */
 async function postRaw(
   payload: Record<string, unknown>,
-  config: StallionConfig,
+  config: UltraStallionConfig,
   httpTimeoutMs?: number,
 ): Promise<void> {
   const url = `${config.url}/post`;
@@ -556,7 +556,7 @@ async function postRaw(
 
 /** Poll /get until the payload with this seq carries the expected kind. */
 async function waitForKind(
-  config: StallionConfig,
+  config: UltraStallionConfig,
   seq: string,
   kind: string,
   timeoutMs: number,
@@ -584,7 +584,7 @@ async function waitForKind(
  */
 export async function runBatchStep(
   request: BatchStepRequest,
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<BatchStepResponse> {
   const seq = randomUUID();
@@ -615,7 +615,7 @@ export async function runBatchStep(
 export async function runReadback(
   kind: "state" | "layers",
   request: { frame?: number; attrs?: string[]; offset?: number; limit?: number; budgetMs?: number; attributes?: boolean; compId?: string } = {},
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<ReadbackResponse> {
   const seq = randomUUID();
@@ -638,7 +638,7 @@ export async function runReadback(
   }
 }
 
-export async function pingStallion(config: StallionConfig = CONFIG): Promise<boolean> {
+export async function pingStallion(config: UltraStallionConfig = CONFIG): Promise<boolean> {
   try {
     await fetchWithTimeout(`${config.url}/`, config);
     return true;
@@ -738,7 +738,7 @@ export interface RenderFrameFastResponse {
  */
 export async function runBatchInspect(
   request: { frames: number[]; layerIds?: string[]; attributes?: string[]; includeHidden?: boolean; compId?: string },
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<BatchInspectResponse> {
   const seq = randomUUID();
@@ -794,7 +794,7 @@ export interface ExportCompRigOverridesResponse {
  */
 export async function runExportCompRigOverrides(
   request: { compId?: string; layerIds?: string[]; attributes?: string[] } = {},
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<ExportCompRigOverridesResponse> {
   const seq = randomUUID();
@@ -820,7 +820,7 @@ export async function runExportCompRigOverrides(
 /** Serialize scene state under a `snapshotId` (in-memory on the bridge + fast temp copy). */
 export async function runCheckpoint(
   request: { snapshotId?: string; layerIds?: string[]; compId?: string } = {},
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<CheckpointResponse> {
   const seq = randomUUID();
@@ -846,7 +846,7 @@ export async function runCheckpoint(
 /** Restore a checkpoint by `snapshotId` or inline `state` document. */
 export async function runRollback(
   request: { snapshotId?: string; state?: object; compId?: string } = {},
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<RollbackResponse> {
   const seq = randomUUID();
@@ -872,7 +872,7 @@ export async function runRollback(
 /** One downscaled temp-dir render for the verify loop. */
 export async function runRenderFrameFast(
   request: { frame: number; scaleFactor?: number; inline?: boolean; outDir?: string; fileName?: string; compId?: string },
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: { timeoutMs?: number; httpTimeoutMs?: number },
 ): Promise<RenderFrameFastResponse> {
   const seq = randomUUID();
@@ -955,7 +955,7 @@ export function resolveRenderFrameFastPixels(envelope: RenderFrameFastResponse, 
 export async function executeExpressionPayload(
   type: ExpressionPayloadType | "renderSetupExpression",
   code: string,
-  config: StallionConfig = CONFIG,
+  config: UltraStallionConfig = CONFIG,
   opts?: {
     seq?: string;
     targetId?: string;

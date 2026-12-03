@@ -19,7 +19,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { getConfig, runScriptWithExecution } from "../bridge/stallion.js";
+import { getConfig, runScriptWithExecution } from "../bridge/ultra-stallion.js";
 import { defaultStatePath, ensureStateDir } from "../shared/state.js";
 
 export type DoctorStatus = "ok" | "warn" | "fail" | "skipped";
@@ -52,7 +52,7 @@ export interface DoctorOptions {
   probeRuntime?: boolean;
   /** Cavalry version the stack was built against (default env CAVALRY_EXPECTED_VERSION or "2.8"). */
   expectedVersion?: string;
-  /** Override the bridge origin for this run only (defaults to the configured STALLION_URL). */
+  /** Override the bridge origin for this run only (defaults to the configured ULTRA_STALLION_URL). */
   url?: string;
 }
 
@@ -149,7 +149,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorRepo
   const expectedVersion = options.expectedVersion ?? process.env.CAVALRY_EXPECTED_VERSION ?? "2.8";
   // `url` is an internal override (tests, and a second Cavalry instance on another
   // port), deliberately not exposed as a tool argument: the operator chooses
-  // STALLION_URL, and a model should not be able to redirect the probe elsewhere.
+  // ULTRA_STALLION_URL, and a model should not be able to redirect the probe elsewhere.
   const configured = getConfig();
   const config = options.url ? { ...configured, url: options.url.replace(/\/$/, "") } : configured;
   const checks: DoctorCheck[] = [];
@@ -205,7 +205,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorRepo
       status: "fail",
       detail: `No answer from ${config.url} (GET / → ${root.error ?? `HTTP ${root.status ?? "?"}`}, GET /get → ${heartbeat.error ?? `HTTP ${heartbeat.status ?? "?"}`})`,
       ms: Math.min(root.ms, heartbeat.ms),
-      hint: "Start Cavalry, then run Scripts > Stallion so the bridge binds the port. CAVALRY_HOST / CAVALRY_PORT / STALLION_URL change where this looks.",
+      hint: "Start Cavalry, then run Scripts > Stallion so the bridge binds the port. CAVALRY_HOST / CAVALRY_PORT / ULTRA_STALLION_URL change where this looks.",
     });
     nextSteps.push("Launch Cavalry with the Stallion bridge and re-run cavalry_doctor.");
   } else if (!bridgeReachable) {

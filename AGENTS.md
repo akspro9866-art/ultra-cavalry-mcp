@@ -4,11 +4,11 @@
 
 [`.qoder/rules/saas-video-intake.md`](.qoder/rules/saas-video-intake.md) is always on. When a chat supplies 5–10 video paths without a build request, load [`.qoder/skills/saas-reference-analyzer/SKILL.md`](.qoder/skills/saas-reference-analyzer/SKILL.md) and run the analysis-only pipeline. The skill maps styles to this repository's generated `dist/presets/preset_manifest.json`; run `npm run build:manifest` if it is missing. Never invoke `refclone` clone/build/render commands or any `stallion` command. If any input is not SaaS UI content, abort the batch and print only: "This library is SaaS-only. Remove non-SaaS video and retry."
 
-- Never loop single-action MCP or HTTP calls. Batch scene work into one `cavalry_run_script` or `node bin/stallion-cli.mjs -e "..."` execution.
+- Never loop single-action MCP or HTTP calls. Batch scene work into one `cavalry_run_script` or `node bin/ultra-stallion-cli.mjs -e "..."` execution.
 - Always prefer `_mg.*` helpers and procedural Cavalry nodes (`duplicator`, `subMesh`, `stagger`, `noise`, `oscillator`, `magicEasing`) over per-layer keyframe spam.
 - Return a compact value from scripts. Use `cavalry_inspect` for selection/root IDs; never dump the scene graph.
 - When tweaking existing layers, use `const id = _mg.sel()` (`api.getSelection()[0]`) instead of querying the scene.
-- Prefer `cavalry_run_preset` or `stallion -p` for standard rigs. The library has 146 presets in 16 category packs (`src/presets/packs/cat01…cat16`); discover IDs with `node bin/stallion-cli.mjs --list [category]`.
+- Prefer `cavalry_run_preset` or `stallion -p` for standard rigs. The library has 146 presets in 16 category packs (`src/presets/packs/cat01…cat16`); discover IDs with `node bin/ultra-stallion-cli.mjs --list [category]`.
 - New presets go in the matching category pack, compose shared `_rb.*` factories from `src/presets/rig_builders.ts`, and must run with default `{}` params. Add a coverage case to `test/presets/library.test.ts` when the param types or rig surface change.
 - Scripts are isolated IIFEs and grouped into one Undo step. Do not add another Undo group.
 - Build scenes with `cavalry_batch`, not one call per layer. Reserve `cavalry_run_script` for logic the op list cannot express.

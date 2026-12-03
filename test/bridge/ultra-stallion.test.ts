@@ -16,16 +16,16 @@ import {
   sendToCavalry,
   validateCavalryContextUsage,
   validateSkslSource,
-  type StallionConfig,
-} from "../../src/bridge/stallion.js";
+  type UltraStallionConfig,
+} from "../../src/bridge/ultra-stallion.js";
 import { parseOutcome } from "../../src/shared/lib.js";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 
 function tmpResultPath(): string {
   return path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cav-test-")), "result.json");
 }
 
-function configFor(port: number, resultPath: string, overrides: Partial<StallionConfig> = {}): StallionConfig {
+function configFor(port: number, resultPath: string, overrides: Partial<UltraStallionConfig> = {}): UltraStallionConfig {
   return {
     url: `http://127.0.0.1:${port}`,
     host: "127.0.0.1",
@@ -39,7 +39,7 @@ function configFor(port: number, resultPath: string, overrides: Partial<Stallion
 }
 
 test("round trip: __result comes back through the result file with seq matching", async () => {
-  const mock = await startMockStallion();
+  const mock = await startMockUltraStallion();
   try {
     const cfg = configFor(mock.port, tmpResultPath());
     const raw = await runScriptWithResult(`__result = 6 * 7;`, cfg);
@@ -52,7 +52,7 @@ test("round trip: __result comes back through the result file with seq matching"
 });
 
 test("native Stallion protocol returns seq-matched structured results", async () => {
-  const mock = await startMockStallion({ native: true });
+  const mock = await startMockUltraStallion({ native: true });
   try {
     const cfg = configFor(mock.port, tmpResultPath());
     const raw = await runScriptWithResult(`return _mg.text("Hi", 42);`, cfg, { helpers: true });
@@ -67,7 +67,7 @@ test("native Stallion protocol returns seq-matched structured results", async ()
 });
 
 test("stale result file with a different seq is ignored (exact seq matching)", async () => {
-  const mock = await startMockStallion();
+  const mock = await startMockUltraStallion();
   try {
     const resultPath = tmpResultPath();
     // a previous call's leftover result, with a plausible-but-wrong seq
@@ -83,7 +83,7 @@ test("stale result file with a different seq is ignored (exact seq matching)", a
 });
 
 test("script exceptions are captured as ok:false", async () => {
-  const mock = await startMockStallion();
+  const mock = await startMockUltraStallion();
   try {
     const cfg = configFor(mock.port, tmpResultPath());
     const raw = await runScriptWithResult(`throw new Error("boom from cavalry");`, cfg);
@@ -98,7 +98,7 @@ test("script exceptions are captured as ok:false", async () => {
 test("if the first writeToFile fails, the minimal writeFailed payload still reaches the node side", async () => {
   let failedOnce = false;
   const resultPath = tmpResultPath();
-  const mock = await startMockStallion({
+  const mock = await startMockUltraStallion({
     writeToFile: (filePath, content) => {
       // Telemetry writes to its own state file; this test simulates the
       // result-file write failing, not every filesystem write.
@@ -122,7 +122,7 @@ test("if the first writeToFile fails, the minimal writeFailed payload still reac
 });
 
 test("concurrent calls are serialized and each gets its own result", async () => {
-  const mock = await startMockStallion();
+  const mock = await startMockUltraStallion();
   try {
     const cfg = configFor(mock.port, tmpResultPath());
     const [a, b, c] = await Promise.all([
@@ -140,7 +140,7 @@ test("concurrent calls are serialized and each gets its own result", async () =>
 });
 
 test("no result written before the deadline resolves empty (bounded wait)", async () => {
-  const mock = await startMockStallion({
+  const mock = await startMockUltraStallion({
     writeToFile: () => {
       throw new Error("permanently broken");
     },
@@ -172,7 +172,7 @@ test("unreachable Stallion produces the friendly connection error", async () => 
 });
 
 test("config: per-process default result path and split timeouts (with legacy fallback)", async () => {
-  const { loadConfig } = await import("../../src/bridge/stallion.js");
+  const { loadConfig } = await import("../../src/bridge/ultra-stallion.js");
   const saved = { ...process.env };
   try {
     delete process.env.CAVALRY_RESULT_PATH;

@@ -31,7 +31,7 @@ import {
   runBatchInspect,
   runBatchStep,
   type BatchInspectResponse,
-} from "../bridge/stallion.js";
+} from "../bridge/ultra-stallion.js";
 import { searchPresets } from "../lib/index.js";
 import { compilePreset, PRESET_DEFS, resolvePresetName } from "../presets/cavalry_snippets.js";
 import { validateMgManifest, type MgValidationOk } from "../validator/mg_validator.js";
@@ -263,7 +263,7 @@ export function registerStrictTools(server: McpServer): void {
         planPath: z.string().max(512).optional().describe("Path to a plan JSON on disk, under cwd, ~/.cavalry-mcp or temp. Takes precedence over `plan`."),
         refclonePath: z.string().max(512).optional().describe("Path to the refclone checkout (its src/cli.mjs is used). Default: $CAVALRY_REFCLONE_PATH or the sibling directory."),
         jobDirectory: z.string().max(512).optional().describe("Directory for run artifacts, under cwd, ~/.cavalry-mcp or temp."),
-        baseUrl: z.string().max(256).optional().describe("Stallion base URL override (default http://127.0.0.1:8080 or $STALLION_URL)."),
+        baseUrl: z.string().max(256).optional().describe("Stallion base URL override (default http://127.0.0.1:8080 or $ULTRA_STALLION_URL)."),
         timeoutMs: z.number().int().min(1000).max(900_000).optional().describe("Wall-clock budget for the run (default 300000)."),
       }),
     },

@@ -20,7 +20,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { PRESET_CATEGORIES } from "../presets/types.js";
 import { type MgDslManifest } from "../runtime/mg_manifest.js";
-import { runBatchStep, runReadback, type BatchStepResponse } from "../bridge/stallion.js";
+import { runBatchStep, runReadback, type BatchStepResponse } from "../bridge/ultra-stallion.js";
 import { resolvePreset, searchPresets, lookupPresetCompact, serializeCompactTsv, type CompactTsvLayer } from "../lib/index.js";
 import { registerClonedTools } from "./cloned-tools.js";
 import { resolveSandboxedPath } from "../shared/safe-path.js";

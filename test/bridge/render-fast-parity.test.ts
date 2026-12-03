@@ -11,7 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { PNG } from "pngjs";
-import { resolveRenderFrameFastPixels } from "../../src/bridge/stallion.js";
+import { resolveRenderFrameFastPixels } from "../../src/bridge/ultra-stallion.js";
 
 const writePng = (file: string): Buffer => {
   const image = new PNG({ width: 2, height: 2 });

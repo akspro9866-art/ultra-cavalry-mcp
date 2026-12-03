@@ -11,10 +11,10 @@ import os from "node:os";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { startMockStallion } from "../helpers/mockStallion.js";
+import { startMockUltraStallion } from "../helpers/mockUltraStallion.js";
 import { removeTreeSync } from "../../src/shared/fs-safe.js";
 
-const mock = await startMockStallion({ native: true });
+const mock = await startMockUltraStallion({ native: true });
 const workdir = fs.mkdtempSync(path.join(os.tmpdir(), "cav-e2e-"));
 process.env.CAVALRY_PORT = String(mock.port);
 process.env.CAVALRY_RESULT_PATH = path.join(workdir, "result.json");
